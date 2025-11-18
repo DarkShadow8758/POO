@@ -1,7 +1,6 @@
 using UnityEngine;
 
-public class Inimigo : Personagem
-{
+public class Inimigo : Personagem{
 
     private int dano;
 
@@ -15,7 +14,11 @@ public class Inimigo : Personagem
         Debug.Log($"{nome} atacou {player.GetNome()}, " +
             $"causando {dano} de dano!");
     }
-    public void ReceberDano(int dano)
+
+    
+
+
+    public override void ReceberDano(int dano)
     {
         vida -= dano;
         Debug.Log($"{nome} recebeu {dano} de dano. " +

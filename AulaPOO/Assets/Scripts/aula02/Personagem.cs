@@ -6,7 +6,7 @@ using UnityEngine;
 //    Mago,
 //    Arqueiro
 //}
-public class Personagem
+public abstract class Personagem : IPersonagem
 {
     //private TipoPersonagem tipo;
     protected string nome;
@@ -23,7 +23,7 @@ public class Personagem
         this.vida = vida;
     }
 
-    public void gritar()
+    public virtual void gritar()
     {
         Debug.Log("AAAAAAAH!");
     }
@@ -52,4 +52,11 @@ public class Personagem
     {
         this.vida = vida;
     }
+    public abstract void ReceberDano(int dano);
+
+    public void conversar(string mensagem)
+    {
+        Debug.Log($"{nome} diz: {mensagem}");
+    }
+
 }

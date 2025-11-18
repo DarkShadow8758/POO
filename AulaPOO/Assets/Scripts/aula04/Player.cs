@@ -36,20 +36,23 @@ public class Player : Personagem
     {
         return escudo;
     }
-    public void ReceberDano(int dano)
+    public override void ReceberDano(int dano)
     {
-        //Vida -= dano - (defesa da armadura + defesaExtra do escudo) 
         int defesaTotal = armadura.getDefesa() + escudo.getDefesaExtra();
         int danoFinal = dano - defesaTotal;
         vida = vida - danoFinal;
-        Debug.Log($"{nome} recebeu {danoFinal} de dano após " +
+        Debug.Log($"{nome} recebeu {danoFinal} de dano apÃ³s " +
                    $"defesa({ defesaTotal}). Vida restante: { vida}");
     }
     public void Atacar(Inimigo inimigo, Arma arma)
     {
-        inimigo.ReceberDano(arma.getDano());
-        Debug.Log($"{nome} atacou {inimigo.GetNome()} com {arma.getNome()}," +
-            $" causando {arma.getDano()} de dano!");
+        inimigo.ReceberDano(arma.Dano);
+        Debug.Log($"{nome} atacou {inimigo.GetNome()} com {arma.Nome}," +
+            $" causando {arma.Dano} de dano!");
+    }
+    public override void gritar()
+    {
+        Debug.Log("eeeeee");
     }
 
 }

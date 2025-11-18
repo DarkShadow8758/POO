@@ -1,21 +1,15 @@
 using UnityEngine;
 
-public class Arma
+public abstract class Arma
 {
-    private string nome;
-    private int dano;
+    public string Nome { get; protected set; }
+    public int Dano { get; protected set; }
 
     public Arma(string nome, int dano)
     {
-        this.nome = nome;
-        this.dano = dano;
+        Nome = nome;
+        Dano = dano;
     }
-    public int getDano()
-    {
-        return dano;
-    }
-    public string getNome()
-    {
-        return nome;
-    }
+
+    public abstract void Usar();
 }

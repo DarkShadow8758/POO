@@ -5,16 +5,16 @@ public class TesteAula05 : MonoBehaviour
 {
     void Start()
     {
-        Player player = new Player("Herói", 100);
+        Player player = new Player("Herï¿½i", 100);
         Inimigo inimigo = new Inimigo("Monstro", 80, 15);
 
         player.gritar();
         inimigo.gritar();
         inimigo.reclamar();
-        player.SetNome("Super Herói");
-        Personagem p = new Personagem("Genérico", 50);
-        p.gritar();
-        p.SetVida(70);
+        player.SetNome("Super Herï¿½i");
+        //Personagem p = new Personagem("Genï¿½rico", 50);
+        //p.gritar();
+       // p.SetVida(70);
     }
 
 }
